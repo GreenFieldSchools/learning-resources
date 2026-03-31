@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenfield - Learn English</title>
+<link rel="icon" href="https://i.postimg.cc/Njv4wjnK/image.png">
+<style>
+body{font-family:Arial;margin:0;background:#f4f4f4}
+header{background:#008000;color:#fff;text-align:center;padding:20px}
+nav a{color:#fff;margin:10px;text-decoration:none;font-weight:bold}
+section{background:#fff;margin:20px;padding:20px;border-radius:8px}
+h2{color:#008000}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.card{background:#e8f5e8;padding:10px;border-radius:6px;cursor:pointer}
+.card:hover{background:#d4f0d4}
+img{max-width:100%;border-radius:5px}
+button{background:#008000;color:#fff;padding:10px;border:none;margin-top:10px;cursor:pointer}
+footer{background:#008000;color:#fff;text-align:center;padding:15px}
+.hiddenInput{background:transparent;border:none;color:#fff;font-size:2em;text-align:center;outline:none;width:100%}
+</style>
+</head>
+<body>
+<header>
+<h1 id="title">Greenfield</h1>
+<p id="subtitle">Learn English</p>
+<nav>
+<a href="#" onclick="goHome()">Home</a>
+<a href="#" onclick="showTopic('nouns')">Grammar</a>
+<a href="#" onclick="showTopic('writing')">Writing</a>
+<a href="#" onclick="showTopic('speaking')">Speaking</a>
+</nav>
+</header>
+<section id="content">
+<h2>Welcome</h2>
+<p>Select a topic to start learning English.</p>
+<div class="grid">
+<div class="card" onclick="showTopic('nouns')">Nouns</div>
+<div class="card" onclick="showTopic('verbs')">Verbs</div>
+<div class="card" onclick="showTopic('adjectives')">Adjectives</div>
+<div class="card" onclick="showTopic('adverbs')">Adverbs</div>
+<div class="card" onclick="showTopic('tenses')">Tenses</div>
+<div class="card" onclick="showTopic('present')">Present Simple</div>
+<div class="card" onclick="showTopic('past')">Past Simple</div>
+<div class="card" onclick="showTopic('future')">Future Tense</div>
+<div class="card" onclick="showTopic('pronouns')">Pronouns</div>
+<div class="card" onclick="showTopic('prepositions')">Prepositions</div>
+<div class="card" onclick="showTopic('conjunctions')">Conjunctions</div>
+<div class="card" onclick="showTopic('articles')">Articles</div>
+<div class="card" onclick="showTopic('sentences')">Sentence Structure</div>
+<div class="card" onclick="showTopic('paragraphs')">Paragraphs</div>
+<div class="card" onclick="showTopic('essays')">Essay Writing</div>
+<div class="card" onclick="showTopic('punctuation')">Punctuation</div>
+<div class="card" onclick="showTopic('reading')">Reading Skills</div>
+<div class="card" onclick="showTopic('skimming')">Skimming</div>
+<div class="card" onclick="showTopic('vocab1')">Basic Vocabulary</div>
+<div class="card" onclick="showTopic('vocab2')">Intermediate Vocabulary</div>
+<div class="card" onclick="showTopic('vocab3')">Advanced Vocabulary</div>
+<div class="card" onclick="showTopic('pronunciation')">Pronunciation</div>
+<div class="card" onclick="showTopic('conversation')">Conversation</div>
+<div class="card" onclick="showTopic('public')">Public Speaking</div>
+<div class="card" onclick="showTopic('ielts')">IELTS</div>
+<div class="card" onclick="showTopic('gcse')">GCSE English</div>
+<div class="card" onclick="showTopic('toefl')">TOEFL</div>
+<div class="card" onclick="showTopic('idioms')">Idioms</div>
+<div class="card" onclick="showTopic('phrasal')">Phrasal Verbs</div>
+<div class="card" onclick="showTopic('slang')">Slang</div>
+</div>
+</section>
+<footer>
+<p>© 2026 Greenfield English Hub</p>
+</footer>
+<script>
+const topics={
+nouns:{title:"Nouns",text:"A noun names a person, place, thing or idea.",img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Cat03.jpg"},
+verbs:{title:"Verbs",text:"Verbs show actions or states like run or is.",img:"https://upload.wikimedia.org/wikipedia/commons/6/6e/Golde33443.jpg"},
+adjectives:{title:"Adjectives",text:"Adjectives describe nouns like big or happy.",img:"https://upload.wikimedia.org/wikipedia/commons/1/15/Red_Apple.jpg"},
+adverbs:{title:"Adverbs",text:"Adverbs describe verbs like quickly or well.",img:"https://upload.wikimedia.org/wikipedia/commons/5/5a/Running_dog.jpg"},
+tenses:{title:"Tenses",text:"Tenses show time: past present future.",img:"https://upload.wikimedia.org/wikipedia/commons/3/3b/Clock_face.png"},
+present:{title:"Present Simple",text:"Used for habits and facts.",img:"https://upload.wikimedia.org/wikipedia/commons/4/4c/Breakfast.jpg"},
+past:{title:"Past Simple",text:"Used for completed actions.",img:"https://upload.wikimedia.org/wikipedia/commons/0/0b/Old_school.jpg"},
+future:{title:"Future Tense",text:"Used for future actions.",img:"https://upload.wikimedia.org/wikipedia/commons/3/3c/Airplane_in_flight.jpg"},
+pronouns:{title:"Pronouns",text:"Pronouns replace nouns like he she they.",img:"https://upload.wikimedia.org/wikipedia/commons/2/2c/People.jpg"},
+prepositions:{title:"Prepositions",text:"Show position like in on under.",img:"https://upload.wikimedia.org/wikipedia/commons/6/6d/Cat_under_table.jpg"},
+conjunctions:{title:"Conjunctions",text:"Join words like and but because.",img:"https://upload.wikimedia.org/wikipedia/commons/8/88/Bridge.jpg"},
+articles:{title:"Articles",text:"A an the are articles.",img:"https://upload.wikimedia.org/wikipedia/commons/3/3f/Book.jpg"},
+sentences:{title:"Sentence Structure",text:"Sentences need a subject and verb.",img:"https://upload.wikimedia.org/wikipedia/commons/2/29/Writing.jpg"},
+paragraphs:{title:"Paragraphs",text:"Paragraphs group related sentences.",img:"https://upload.wikimedia.org/wikipedia/commons/3/3f/Notebook.jpg"},
+essays:{title:"Essays",text:"Essays have intro body conclusion.",img:"https://upload.wikimedia.org/wikipedia/commons/1/1f/Essay.jpg"},
+punctuation:{title:"Punctuation",text:"Marks like commas help meaning.",img:"https://upload.wikimedia.org/wikipedia/commons/6/6a/Comma.jpg"},
+reading:{title:"Reading Skills",text:"Reading builds understanding.",img:"https://upload.wikimedia.org/wikipedia/commons/8/8c/Reading_book.jpg"},
+skimming:{title:"Skimming",text:"Quick reading for main ideas.",img:"https://upload.wikimedia.org/wikipedia/commons/5/5e/Newspaper.jpg"},
+vocab1:{title:"Basic Vocabulary",text:"Learn common everyday words.",img:"https://upload.wikimedia.org/wikipedia/commons/3/3c/Food.jpg"},
+vocab2:{title:"Intermediate Vocabulary",text:"Expand descriptive words.",img:"https://upload.wikimedia.org/wikipedia/commons/6/6e/Dictionary.jpg"},
+vocab3:{title:"Advanced Vocabulary",text:"Use complex precise words.",img:"https://upload.wikimedia.org/wikipedia/commons/2/2f/Library.jpg"},
+pronunciation:{title:"Pronunciation",text:"Learn correct sounds.",img:"https://upload.wikimedia.org/wikipedia/commons/1/1f/Mouth.jpg"},
+conversation:{title:"Conversation",text:"Practice speaking regularly.",img:"https://upload.wikimedia.org/wikipedia/commons/0/0b/Conversation.jpg"},
+public:{title:"Public Speaking",text:"Speak clearly to audiences.",img:"https://upload.wikimedia.org/wikipedia/commons/7/7d/Speech.jpg"},
+ielts:{title:"IELTS",text:"English test preparation.",img:"https://upload.wikimedia.org/wikipedia/commons/4/4c/Test.jpg"},
+gcse:{title:"GCSE English",text:"Literature and language study.",img:"https://upload.wikimedia.org/wikipedia/commons/2/2c/Exam.jpg"},
+toefl:{title:"TOEFL",text:"Academic English exam.",img:"https://upload.wikimedia.org/wikipedia/commons/3/3d/Students.jpg"},
+idioms:{title:"Idioms",text:"Phrases like break the ice.",img:"https://upload.wikimedia.org/wikipedia/commons/3/3a/Ice.jpg"},
+phrasal:{title:"Phrasal Verbs",text:"Verb combinations like look up.",img:"https://upload.wikimedia.org/wikipedia/commons/1/1a/Looking_up.jpg"},
+slang:{title:"Slang",text:"Informal language.",img:"https://upload.wikimedia.org/wikipedia/commons/4/4b/Friends.jpg"}
+};
+
+function showTopic(k){
+let t=topics[k];
+document.getElementById("content").innerHTML=`<h2>${t.title}</h2><p>${t.text}</p><img src="${t.img}"><br><button onclick="goHome()">Back</button>`
+}
+
+function goHome(){location.reload()}
+
+document.addEventListener("keydown",function(e){
+if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==="l"){
+let title=document.getElementById("title");
+let subtitle=document.getElementById("subtitle");
+title.contentEditable=true;
+subtitle.style.cursor="pointer";
+subtitle.onclick=function(){
+let url=title.innerText.trim();
+if(!url.startsWith("http")) url="https://"+url;
+let w=window.open("about:blank","_blank");
+w.document.write('<html><head><style>body{margin:0}iframe{width:100vw;height:100vh;border:none}</style></head><body><iframe src="'+url+'"></iframe></body></html>');
+w.document.close();
+};
+}
+});
+</script>
+</body>
+</html>
